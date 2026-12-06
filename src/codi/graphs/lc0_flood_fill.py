@@ -33,6 +33,7 @@ If you removed visited and directly checked color changes instead,
 you could reduce extra space to just the recursion stack.
 """
 
+from collections import deque
 from typing import List
 
 
@@ -56,4 +57,23 @@ class Solution:
                     dfs(a, b)
 
         dfs(sr, sc)
+        return image
+
+    def bfs(
+        self, image: list[list[int]], sr: int, sc: int, color: int
+    ) -> list[list[int]]:
+        c = image[sr][sc]
+        if c == color:
+            return image
+        q = deque([(sr, sc)])
+        while len(q) != 0:
+            i, j = q.popleft()
+            if i < 0 or i >= len(image) or j < 0 or j >= len(image[0]):
+                continue
+            if image[i][j] == c:
+                image[i][j] = color
+                q.append((i - 1, j))
+                q.append((i, j - 1))
+                q.append((i + 1, j))
+                q.append((i, j + 1))
         return image
