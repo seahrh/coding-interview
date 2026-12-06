@@ -42,17 +42,12 @@ class Solution:
     def lowestCommonAncestor(
         self, root: "TreeNode", p: "TreeNode", q: "TreeNode"
     ) -> "TreeNode":
-        # Ensure p<q
+        if root is None:
+            return None
         if p.val > q.val:
             p, q = q, p
-
-        def rec(root: "TreeNode", p: "TreeNode", q: "TreeNode") -> "TreeNode":
-            if root is None:
-                return None
-            if p.val <= root.val <= q.val:
-                return root
-            if p.val > root.val:
-                return rec(root.right, p, q)
-            return rec(root.left, p, q)
-
-        return rec(root, p, q)
+        if p.val > root.val:
+            return self.lowestCommonAncestor(root.right, p, q)
+        if q.val < root.val:
+            return self.lowestCommonAncestor(root.left, p, q)
+        return root
