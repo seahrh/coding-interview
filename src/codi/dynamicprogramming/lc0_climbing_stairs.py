@@ -21,7 +21,7 @@ Constraints:
 
 SOLUTION
 dp[i] = number of distinct ways to climb i remaining steps
-Base case: dp[0]=1, dp[1]=1
+Base case: dp[1]=1, dp[2]=2
 Recurrence: dp[i] = dp[i-1] + dp[i-2]
 """
 
@@ -29,8 +29,9 @@ Recurrence: dp[i] = dp[i-1] + dp[i-2]
 class Solution:
     def climbStairs(self, n: int) -> int:
         dp = [0] * (n + 1)
-        dp[0] = 1  # bring remaining steps to zero, counts as 1 valid move.
         dp[1] = 1
-        for i in range(2, n + 1):
-            dp[i] = dp[i - 1] + dp[i - 2]
+        if n > 1:
+            dp[2] = 2
+            for i in range(3, n + 1):
+                dp[i] = dp[i - 1] + dp[i - 2]
         return dp[n]
