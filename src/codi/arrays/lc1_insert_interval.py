@@ -57,3 +57,24 @@ class Solution:
             i += 1
 
         return res
+
+    def my_solution(
+        self, intervals: list[list[int]], newInterval: list[int]
+    ) -> list[list[int]]:
+        # Self-written submission accepted (2026-12-21)
+        res = []
+        b = newInterval
+        for a in intervals:
+            if a[1] < newInterval[0]:
+                res.append(a)
+                continue
+            if a[0] > newInterval[1]:
+                if len(b) != 0:
+                    res.append(b)
+                    b = []
+                res.append(a)
+                continue
+            b = [min(a[0], b[0]), max(a[1], b[1])]
+        if len(b) != 0:
+            res.append(b)
+        return res
