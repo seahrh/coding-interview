@@ -47,7 +47,6 @@ from collections import defaultdict
 
 
 class TimeMap:
-
     def __init__(self):
         # Hash map from key → list of (timestamp, value) pairs
         self.ht = defaultdict(list)

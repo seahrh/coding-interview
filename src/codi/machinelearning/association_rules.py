@@ -26,9 +26,7 @@ class Rule(NamedTuple):
 
 
 def _key(items: Iterable[Hashable]) -> Tuple[Hashable, ...]:
-    tmp = list(items)
-    tmp.sort()  # type: ignore[call-overload]
-    return tuple(tmp)
+    return tuple(sorted(items, key=repr))
 
 
 class Partitions(NamedTuple):

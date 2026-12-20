@@ -1,4 +1,4 @@
-from codi.graphs.astar import *
+from codi.graphs.astar import Position, search
 
 
 class TestAStar:

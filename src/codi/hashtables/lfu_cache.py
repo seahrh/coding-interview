@@ -17,7 +17,7 @@ See https://leetcode.com/problems/lfu-cache/
 
 from typing import Dict, NamedTuple
 
-from codi.hashtables.linked_list import *
+from codi.hashtables.linked_list import DLinkedList
 
 
 class Item(NamedTuple):
@@ -50,7 +50,7 @@ class LfuCache:
         use_ordering.append_left(node)
         node.data = Item(key=data.key, value=data.value, freq=data.freq + 1)
 
-    def get(self, key: str) -> Optional[str]:
+    def get(self, key: str) -> str | None:
         if key in self.map:
             node: DLinkedList.Node = self.map[key]
             self._increment_frequency(node)

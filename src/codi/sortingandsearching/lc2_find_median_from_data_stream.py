@@ -52,7 +52,6 @@ from typing import List
 
 
 class MedianFinder:
-
     def __init__(self):
         self.mxh: List[int] = []
         self.mnh: List[int] = []

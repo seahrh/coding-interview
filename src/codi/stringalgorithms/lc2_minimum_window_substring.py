@@ -94,5 +94,5 @@ class Solution:
                 ):
                     formed -= 1
                 left += 1
-        l, r = min_window
-        return "" if min_len == float("inf") else s[l : r + 1]
+        i, j = min_window
+        return "" if min_len == float("inf") else s[i : j + 1]

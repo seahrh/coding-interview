@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coding-interview"
+version = "1.0"
+description = "coding interview problems and solutions"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "seahrh", email = "seahrh@gmail.com" }]
+dependencies = ["numpy==1.26.4"]
+
+[project.urls]
+Homepage = "https://github.com/seahrh/coding-interview"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8", "pre-commit==4.6.2", "mypy==1.19.1"]
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*", "tests.*", "tests"]
+
+[tool.setuptools.package-data]
+aimo3 = ["templates/*"]
+
+[tool.ruff]
+line-length = 88  # Same as Black
+indent-width = 4
+fix = true
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = [
+  "E",  # pycodestyle
+  "F",  # pyflakes
+  "I",  # isort
+  "N",  # pep8-naming
+]
+ignore = [
+  "E402",  # module level import not at top of file
+  "E501",  # long lines: formatter handles code; comments/docstrings can exceed line-length
+  "F403",  # allow star imports
+  "F405",  # allow names from star imports
+  "N802",  # function name should be lowercase
+  "N803",  # argument name should be lowercase
+  "N806",  # variable in function should be lowercase
+  "N812",  # lowercase import aliased as non-lowercase
+]
+
+[tool.pytest.ini_options]
+norecursedirs = ["env", "tmp*"]
+filterwarnings = ["ignore:invalid escape sequence:DeprecationWarning"]
+markers = ["slow: marks tests as slow (deselect with '-m \"not slow\"')"]
+
+[tool.mypy]
+explicit_package_bases = true
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+files = ["src"]
+ignore_missing_imports = true
+disable_error_code = [
+  "annotation-unchecked",
+  "import-untyped",
+  "no-any-return",
+  "union-attr",
+]
+exclude = '''
+(
+  (^|/)\.venv(/|$)
+| (^|/)venv(/|$)
+)
+'''
