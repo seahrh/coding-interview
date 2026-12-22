@@ -34,12 +34,12 @@ from typing import Dict
 
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        char_index: Dict[str, int] = {}  # Stores the last index of each character
-        max_len = 0
-        i = 0
-        for j, c in enumerate(s):
-            if c in char_index and char_index[c] >= i:
-                i = char_index[c] + 1  # Move start to one past the LAST occurrence
-            max_len = max(max_len, j - i + 1)
-            char_index[c] = j  # Update last seen index
-        return max_len
+        last: Dict[str, int] = {}  # Stores the last index of each character
+        res = 0
+        head = 0
+        for i, c in enumerate(s):
+            if c in last and last[c] >= head:
+                head = last[c] + 1  # Move start to one past the LAST occurrence
+            res = max(res, i - head + 1)
+            last[c] = i  # Update last seen index
+        return res
