@@ -19,7 +19,7 @@ Constraints:
 -10^9 <= nums[i] <= 10^9
 -10^9 <= target <= 10^9
 Only one valid answer exists.
-Follow-up: Can you come up with an algorithm that is less than O(n2) time complexity?
+Follow-up: Can you come up with an algorithm that is less than O(N^2) time complexity?
 """
 
 from typing import Dict, List, Tuple
@@ -30,6 +30,10 @@ class Solution:
         """
         Time O(N lg N)
         Space O(N)
+        Building ar takes O(n) time and space.
+        Sorting the (value, original_index) tuples takes O(n log n) worst-case time, and the scan takes O(n) because each iteration shrinks the window by one.
+        The original indices are preserved, and nums is not modified.
+        Even though ar.sort() sorts ar in place, the separate list of tuples already makes auxiliary space O(n).
         """
         # In the Pair, 1st element is the value, 2nd element is the original array index.
         ar: List[Tuple[int, int]] = [(x, i) for i, x in enumerate(nums)]
