@@ -32,6 +32,21 @@ Sorting first lets you use efficient two-pointer scanning for each index.
 No set needed: Triplets are only collected after duplicates are skipped.
 Time O(N^2)
 Space O(1)
+
+Walkthrough
+Take the sorted array [-5, 1, 1, 2, 3, 4, 4].
+With i = 0, j = 1, and k = 6, the values are -5, 1, and 4, so the sum is zero.
+1.  Save the triplet. res.append(...) adds [-5, 1, 4].
+2.  Skip duplicate values. The first while moves j from the first 1 to the second 1.
+    The second while moves k from the last 4 to the other 4.
+    At this point, the pointers are still on 1 and 4. The loops move across equal values, not past them.
+3.  Step past those values. j += 1 lands on 2, and k -= 1 lands on 3.
+    continue returns to the top of while j < k, so the code recalculates the sum with the new pointers.
+    In this example, it finds [-5, 2, 3].
+
+Why move both pointers?
+The j < k guards stop the duplicate-skipping loops when the pointers meet.
+If the final increments make them cross, the outer while j < k ends before another sum is calculated.
 """
 
 from typing import List
