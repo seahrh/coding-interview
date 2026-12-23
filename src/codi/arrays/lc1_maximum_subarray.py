@@ -25,6 +25,8 @@ If the array contains all negative numbers, sum is reset for each element,
 effectively picking the smallest negative number.
 Time O(N)
 Space O(1)
+
+This is the optimal solution which is faster than the divide-and-conquer approach which takes time O(N lg N).
 """
 
 from typing import List
