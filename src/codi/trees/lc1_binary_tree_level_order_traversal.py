@@ -17,6 +17,14 @@ The number of nodes in the tree is in the range [0, 2000].
 -1000 <= Node.val <= 1000
 
 SOLUTION
+Let N be the number of nodes and W be the maximum number of nodes on any one level.
+Time O(N)
+- Each node is enqueued and dequeued once.
+- Checking its two children takes constant time, and list appends are amortized O(1).
+- The inner loop runs N times in total, not N times per level.
+Space O(W)
+- The queue holds exactly one level at the start of each outer iteration.
+- During the inner loop, it can hold parts of two adjacent levels, but never more than 2W nodes.
 References
 - https://leetcode.com/problems/binary-tree-level-order-traversal/solutions/3169565/solution/
 """
