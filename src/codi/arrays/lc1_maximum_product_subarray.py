@@ -61,8 +61,6 @@ The underlying algorithm remains identical, but instead of storing two arrays, i
 pre: Current prefix product.
 suf: Current suffix product.
 result: Maximum product encountered so far.
-Time O(N)
-Space O(1)
 """
 
 from typing import List
