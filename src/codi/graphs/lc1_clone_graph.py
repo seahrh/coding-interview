@@ -38,10 +38,10 @@ The Graph is connected and all nodes can be visited starting from the given node
 SOLUTION
 Cloning a graph involves creating new nodes that mirror the values and connections of the original graph,
 such that changing the clone won’t affect the original.
-The main challenges:
-Nodes may be referenced multiple times (by neighbors).
-To avoid creating duplicate nodes, we need a way to keep track of which nodes have already been cloned.
-The graph may contain cycles.
+Key challenges:
+- Nodes may be referenced multiple times (by neighbors).
+- To avoid creating duplicate nodes, we need a way to keep track of which nodes have already been cloned.
+- The graph may contain cycles.
 This is commonly solved using DFS (Depth-First Search) or BFS (Breadth-First Search), tracking clones with a hashmap.
 Clone Mapping
 Use a dictionary (cloned) to map each original node to its cloned node, preventing duplicates and handling cycles.
@@ -51,8 +51,13 @@ If the current node has already been cloned, return it.
 Otherwise, create a new clone, store it in the dictionary, and recursively clone all its neighbors.
 Neighbor Handling
 Recursively add each neighbor's clone to the current node's neighbor list.
+Why must we save the clone before DFS?
+Suppose A connects to B, B connects to C, and C connects back to A.
+When DFS reaches C and encounters A again, it finds A in the dictionary and returns the existing clone.
+Without saving A before exploring its neighbors, DFS would repeatedly revisit A, resulting in infinite recursion.
+Key takeaway: Mark a node as visited immediately when creating its clone, before recursively exploring its neighbors.
 
-Time Complexity — O(V + E) Where V = number of nodes, E = number of edges
+Time Complexity: O(V + E) Where V = number of nodes, E = number of edges
 Each node is visited exactly once due to the cloned dictionary.
 This is optimal because cloning inherently requires reading the entire graph.
 Space O(V): auxiliary (visited/cloned map + recursion stack).
@@ -80,5 +85,24 @@ class Solution:
             for neighbor in current.neighbors:
                 copy.neighbors.append(dfs(neighbor))
             return copy
+
+        return dfs(node)
+
+    def mySolution(self, node: Optional["Node"]) -> Optional["Node"]:
+        if node is None:
+            return None
+        clones = [None] * 101
+
+        def dfs(start: Optional["Node"]) -> Optional["Node"]:
+            nonlocal clones
+            if start is None:
+                return None
+            if clones[start.val] is not None:
+                return clones[start.val]
+            clone = Node(val=start.val)
+            clones[start.val] = clone
+            for nei in start.neighbors:
+                clone.neighbors.append(dfs(nei))
+            return clone
 
         return dfs(node)
