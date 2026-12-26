@@ -27,6 +27,6 @@ jobs:
           uv run ruff check --no-fix
           uv run ruff format --check
       - name: Typing checks
-        run: uv run mypy
+        run: uv run ty check
       - name: Tests
         run: uv run pytest -vv --cov=src
