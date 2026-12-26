@@ -56,7 +56,7 @@ class Solution:
             prev = curr
             curr = tmp
         # Truncate the first half of the list!
-        p1.next = None
+        p1.next = None  # ty: ignore[invalid-assignment]
         # Step 3: Merge the two halves alternately
         p2 = prev
         p1 = head

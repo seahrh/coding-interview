@@ -64,7 +64,7 @@ class TreeNodeAugmented:
         self.left_count: int = 0  # Number of nodes in left subtree
 
 
-def insert(root: TreeNodeAugmented, val: int) -> TreeNodeAugmented:
+def insert(root: Optional[TreeNodeAugmented], val: int) -> Optional[TreeNodeAugmented]:
     if not root:
         return TreeNodeAugmented(val)
     if val < root.val:
@@ -79,7 +79,7 @@ def insert(root: TreeNodeAugmented, val: int) -> TreeNodeAugmented:
 # (For brevity, not shown—but you'd also need to update left_count on deletions. Ask if you need this!)
 
 
-def kth_smallest(root: TreeNodeAugmented, k: int) -> int:
+def kth_smallest(root: Optional[TreeNodeAugmented], k: int) -> int:
     """
     Returns the kth smallest element in the BST (1-indexed).
     Assumes left_count is correctly updated on insert or delete.

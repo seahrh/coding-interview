@@ -30,8 +30,8 @@ from typing import NamedTuple, Optional, Set
 
 class Node(NamedTuple):
     x: int
-    left: Optional["Node"] = None  # type: ignore
-    right: Optional["Node"] = None  # type: ignore
+    left: Optional["Node"] = None
+    right: Optional["Node"] = None
 
 
 def _longest_path(root: Optional[Node], seen: Set[int]) -> int:

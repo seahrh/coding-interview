@@ -114,7 +114,7 @@ class MedianFinderFollowUp1:
                 m2 = i
             if m1 and m2:
                 break
-        return (m1 + m2) / 2.0  # type: ignore[operator]
+        return (m1 + m2) / 2.0  # ty: ignore[unsupported-operator]
 
 
 class MedianFinderFollowUp2:

@@ -40,8 +40,8 @@ from codi.trees import TreeNode
 
 class Solution:
     def lowestCommonAncestor(
-        self, root: "TreeNode", p: "TreeNode", q: "TreeNode"
-    ) -> "TreeNode":
+        self, root: TreeNode | None, p: TreeNode | None, q: TreeNode | None
+    ) -> TreeNode | None:
         if root is None:
             return None
         if p.val > q.val:

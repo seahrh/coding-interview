@@ -46,5 +46,5 @@ class Solution:
             slow = slow.next
             fast = fast.next
         # Remove the nth node from end
-        slow.next = slow.next.next
+        slow.next = slow.next.next  # ty: ignore[invalid-assignment]
         return dummy.next

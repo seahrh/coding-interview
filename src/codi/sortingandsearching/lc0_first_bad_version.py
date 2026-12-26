@@ -33,7 +33,7 @@ class Solution:
         res = 0
         while lo <= hi:
             mid = lo + (hi - lo) // 2
-            if isBadVersion(mid):  # type: ignore[name-defined] # noqa: F821
+            if isBadVersion(mid):  # ty: ignore[unresolved-reference] # noqa: F821
                 res = mid
                 hi = mid - 1
                 continue

@@ -100,7 +100,7 @@ class LRUCache:
         n = self.head.next
         node.prev = p
         node.next = n
-        n.prev = node
+        n.prev = node  # ty: ignore[invalid-assignment]
         self.head.next = node
 
     def get(self, key: int) -> int:
@@ -112,6 +112,7 @@ class LRUCache:
         return node.v
 
     def put(self, key: int, value: int) -> None:
+        node: Node
         if key in self.dic:
             node = self.dic[key]
             node.v = value
@@ -121,6 +122,6 @@ class LRUCache:
         self.remove(node)
         self.appendleft(node)
         if len(self.dic) > self.capacity:
-            node = self.tail.prev  # type: ignore[assignment]
+            node = self.tail.prev  # ty: ignore[invalid-assignment]
             self.remove(node)
             del self.dic[node.k]

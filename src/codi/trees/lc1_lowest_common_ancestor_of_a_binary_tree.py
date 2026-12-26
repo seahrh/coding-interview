@@ -36,8 +36,8 @@ from codi.trees import TreeNode
 
 class Solution:
     def lowestCommonAncestor(
-        self, root: "TreeNode", p: "TreeNode", q: "TreeNode"
-    ) -> "TreeNode":
+        self, root: TreeNode | None, p: TreeNode | None, q: TreeNode | None
+    ) -> TreeNode | None:
         # compare only the root of subtrees because all node.val are unique
         if root is None or root.val == p.val or root.val == q.val:
             return root

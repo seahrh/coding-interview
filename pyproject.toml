@@ -17,7 +17,7 @@ dependencies = [ "numpy==1.26.4" ]
 urls.Homepage = "https://github.com/seahrh/coding-interview"
 
 [dependency-groups]
-dev = [ "mypy==1.19.1", "pre-commit==4.6.2", "pytest==9.2", "pytest-cov==7.1", "ruff==0.17.8" ]
+dev = [ "pre-commit==4.6.2", "pytest==9.2", "pytest-cov==7.1", "ruff==0.17.8", "ty==1.5" ]
 
 [tool.setuptools]
 packages.find.where = [ "src" ]
@@ -50,25 +50,18 @@ lint.ignore = [
   "N812", # lowercase import aliased as non-lowercase
 ]
 
-[tool.mypy]
-files = [ "src" ]
-exclude = '''
-(
-  (^|/)\.venv(/|$)
-| (^|/)venv(/|$)
-)
-'''
-explicit_package_bases = true
-ignore_missing_imports = true
-python_version = "3.12"
-warn_return_any = true
-disable_error_code = [
-  "annotation-unchecked",
-  "import-untyped",
-  "no-any-return",
-  "union-attr",
+[tool.ty]
+src.include = [ "src", "tests" ]
+src.exclude = [
+  "src/codi/machinelearning/",
+  "src/codi/geometry/",
+  "src/codi/sortingandsearching/**/*sort.py",
+  "src/codi/graphs/dijkstra.py",
+  "src/codi/graphs/graph.py",
 ]
-warn_unused_configs = true
+environment.python-version = "3.12"
+rules.import-not-found = "ignore"  # ignore_missing_imports
+rules.missing-union-attribute = "ignore"  # union-attr
 
 [tool.pytest]
 ini_options.norecursedirs = [ "env", "tmp*" ]

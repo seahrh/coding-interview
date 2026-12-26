@@ -35,13 +35,13 @@ from codi.trees import TreeNode
 
 
 class Solution:
-    def flatten(self, root: TreeNode) -> None:
+    def flatten(self, root: TreeNode | None) -> None:
         """
         Do not return anything, modify root in-place instead.
         """
         head = None
 
-        def dfs(root: TreeNode) -> None:
+        def dfs(root: TreeNode | None) -> None:
             nonlocal head
 
             if root is None:
