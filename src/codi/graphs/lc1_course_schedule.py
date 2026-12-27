@@ -24,26 +24,32 @@ prerequisites[i].length == 2
 All the pairs prerequisites[i] are unique.
 
 SOLUTION
-Approach
-Adjacency List: Each course points to the courses depending on it.
-State Tracking:
-0 = unvisited
-1 = visiting (on current recursion stack)
-2 = visited (fully explored, no cycles downstream)
-DFS (Depth-First Search):
-If visiting a node already on the recursion stack (vis == 1), a cycle exists.
-If fully processed (vis == 2), skip—safe branch.
-How It Works
-Detects any cycle during DFS in the dependency graph.
-If a cycle is found, returns False. Otherwise, True.
-Time Complexity
-Adjacency List Construction: O(prerequisites.length)
-DFS Search: Each node is visited once, and each edge is traversed once.
-Total: O(numCourses + prerequisites.length)
-Space Complexity
-Adjacency List: O(numCourses + prerequisites.length)
-State Array (vis): O(numCourses)
-Recursion Stack: O(numCourses) in worst case
+Why Standard 2-State Tracking Fails
+In an undirected graph, a simple boolean (visited vs. unvisited) is enough to detect cycles.
+In a directed graph like Course Schedule, two separate paths can legitimately point
+to the same downstream course without creating a cycle (a "diamond" dependency).
+False Positives without State 2:
+If you only mark nodes as "visited," reaching a safe node from a second branch looks identical to looping back into your current path.
+Redundant Work without State 2:
+If you reset nodes back to "unvisited" after exploring a branch,
+you re-evaluate the same safe subgraphs repeatedly, causing O(VE) exponential blowup instead of O(V + E).
+
+3-State DFS Cycle Detection
+- Build a directed adjacency list where edge `b -> a` means `b` unlocks `a`.
+- Track node states to detect back-edges (cycles) and memoize safe subgraphs:
+  - 0 (Unvisited): Not yet explored.
+  - 1 (Visiting):  Currently on the active recursion stack.
+  - 2 (Visited):   Completely explored; guaranteed cycle-free downstream.
+- If DFS encounters a neighbor in state `1`, a cycle exists -> return `False`.
+- If DFS encounters a neighbor in state `2`, skip it (already verified safe).
+  The course and all of its downstream prerequisites have been completely explored with zero cycles found.
+  Encountering a neighbor in State 2 allows DFS to skip it immediately, acting as memoization.
+
+Complexity:
+- Time:  O(V + E), where V = numCourses and E = len(prerequisites).
+         Each node and directed edge is processed at most once.
+- Space: O(V + E) for the adjacency list, O(V) for the state array, and
+         O(V) worst-case recursion call stack depth.
 """
 
 from typing import List
@@ -58,20 +64,24 @@ class Solution:
                 return False  # Self-loop (not allowed), causes cycle immediately
             adj[b].append(a)
 
-        # States: 0=unvisited, 1=visiting, 2=visited
+        # 0 = unvisited, 1 = visiting (on current stack), 2 = visited (safe)
         vis: List[int] = [0] * numCourses
 
         def cycle(s: int) -> bool:
-            vis[s] = 1
+            vis[s] = 1  # Mark node as active on the current DFS path
             for i in adj[s]:
-                if vis[i] == 0 and cycle(i):  # cycle is found downstream
+                if vis[i] == 0 and cycle(
+                    i
+                ):  # Cycle found deeper in an unvisited branch
                     return True
-                if vis[i] == 1:  # return to a visited node; cycle found
+                if vis[i] == 1:  # Back-edge to an active ancestor; cycle found
                     return True
-            vis[s] = 2
+            vis[s] = 2  # All downstream paths are safe; memoize as visited
             return False
 
         for i in range(numCourses):
-            if cycle(i):
+            # Adding vis[i] == 0 in the outer loop avoids an extra function call overhead
+            # for nodes already marked 2 by earlier traversals.
+            if vis[i] == 0 and cycle(i):
                 return False
         return True
