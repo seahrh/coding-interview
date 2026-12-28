@@ -18,25 +18,57 @@ The number of nodes in the tree is in the range [1, 10^4].
 -2^31 <= Node.val <= 2^31 - 1
 
 SOLUTION
+Recursive preorder DFS with boundary propagation.
+Time complexity: O(N), optimal.
+Space complexity: O(H), which is O(log N) for balanced trees and O(N) for skewed trees.
+Correctness: Each node is validated against constraints inherited from all its ancestors.
+
+Alternative: Inorder DFS traversal
+A fundamental property of BSTs is:
+An inorder traversal of a valid BST produces a strictly increasing sequence of values.
+An inorder traversal visits nodes in this order:
+Left subtree
+Current node
+Right subtree
+We can validate the BST by ensuring that every visited value is greater than the previously visited value.
+
 References
 - https://leetcode.com/problems/validate-binary-search-tree/solutions/3169560/solution/
 """
 
-import sys
 from typing import Optional
 
 from codi.trees import TreeNode
 
 
 class Solution:
-    def rec(self, root: Optional[TreeNode], vmin: int, vmax: int) -> bool:
-        if root is None:
-            return True
-        if not vmin < root.val < vmax:
-            return False
-        return self.rec(root.left, vmin=vmin, vmax=root.val) and self.rec(
-            root.right, vmin=root.val, vmax=vmax
-        )
-
     def isValidBST(self, root: Optional[TreeNode]) -> bool:
-        return self.rec(root, vmin=-sys.maxsize, vmax=sys.maxsize)
+        """Recursive preorder DFS with boundary propagation."""
+
+        def preorder_dfs(node, lower, upper):
+            if node is None:
+                return True
+            if not lower < node.val < upper:
+                return False
+            return preorder_dfs(node.left, lower, node.val) and preorder_dfs(
+                node.right, node.val, upper
+            )
+
+        return preorder_dfs(root, float("-inf"), float("inf"))
+
+    def isValidBSTAlternative(self, root: Optional[TreeNode]) -> bool:
+        """Inorder DFS traversal"""
+        prev = None
+
+        def inorder_dfs(node):
+            nonlocal prev
+            if node is None:
+                return True
+            if not inorder_dfs(node.left):
+                return False
+            if prev is not None and node.val <= prev:
+                return False
+            prev = node.val
+            return inorder_dfs(node.right)
+
+        return inorder_dfs(root)
