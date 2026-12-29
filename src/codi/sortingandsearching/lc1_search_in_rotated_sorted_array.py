@@ -26,10 +26,31 @@ nums is an ascending array that is possibly rotated.
 -10^4 <= target <= 10^4
 
 SOLUTION
-Idea:
-The array is rotated but still partially sorted.
-In any rotated sorted array, at least one half (left or right) is always sorted.
-Use binary search to decide which half to explore.
+A rotated sorted array has at most one drop, from a larger value to a smaller one.
+Every value before the drop is larger than every value after it.
+
+Check whether the left half [lo, mid] crosses that drop:
+- nums[lo] <= nums[mid]: it does not cross the drop, so it is sorted.
+- nums[lo] > nums[mid]: it crosses the only drop, so [mid, hi] is sorted.
+
+Use the sorted half's endpoints to decide where to search next.
+If the target is within that value range, keep the sorted half.
+Otherwise, discard it and search the other half.
+In either case, exclude mid because we already checked it.
+
+EXAMPLE
+Take nums = [4, 5, 6, 7, 0, 1, 2] and target = 0:
+First iteration:
+    nums[lo] = 4 and nums[mid] = 7.
+    Since 4 <= 7, the left half [4, 5, 6, 7] is sorted. 0 is outside its value range, so keep the right half.
+Second iteration:
+    The remaining interval is [0, 1, 2]. Now nums[lo] = 0 and nums[mid] = 1.
+    The current left half [0, 1] is sorted, even though it sits inside the original right block.
+    Since 0 <= target < 1, keep the left side and find 0 at index 4.
+
+To see the other branch, try [6, 7, 0, 1, 2, 4, 5]. Here nums[lo] = 6 and nums[mid] = 1.
+Since 6 > 1, the left half crosses the drop, so you use the sorted right half [1, 2, 4, 5] to test the target.
+
 Time O(lg N): Each iteration halves the search space.
 Space O(1): Uses only a few pointers, no extra memory.
 """
@@ -41,7 +62,7 @@ class Solution:
     def search(self, nums: List[int], target: int) -> int:
         lo, hi = 0, len(nums) - 1
         while lo <= hi:
-            mid = (lo + hi) // 2
+            mid = int(lo / 2 + hi / 2)
             # Found the target
             if nums[mid] == target:
                 return mid
