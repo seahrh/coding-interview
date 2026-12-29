@@ -26,54 +26,65 @@ n == grid[i].length
 grid[i][j] is 0, 1, or 2.
 
 SOLUTION
-Steps
-1. Initialization
-    Count fresh oranges (fresh).
-    Enqueue all rotten oranges (grid[i][j] == 2) as starting points for BFS.
-2. BFS (Breadth-First Search)
-    For each rotten orange, in each minute, spread rotting to adjacent fresh oranges (up, down, left, right).
-    Mark newly rotten oranges (grid[a][b] = 2), decrement fresh, and enqueue them with the updated minute.
-3. Result
-    If after BFS, any fresh oranges remain, return -1 (not all can rot).
-    Otherwise, return the most recent minute a rot occurred (minutes).
-    If there were no fresh oranges to start, result is 0.
+Multi-Source BFS
+The problem spreads rot simultaneously to fresh oranges that are adjacent horizontally or vertically, one step per minute. Your code models that with a queue:
+1.  Minute 0: Count the fresh oranges and enqueue all initially rotten oranges.
+    They all start spreading at the same time.
+2.  One wave per round: sz = len(q) snapshots the number of oranges that can spread rot in this round.
+    Newly rotten oranges go to the back of the queue, but for _ in range(sz) prevents them from spreading until the next round.
+3.  Mark when enqueuing: Setting grid[a][b] = 2 immediately prevents two rotten neighbors from enqueuing the same orange or decrementing fresh twice.
+4.  Count only rounds that spread: spread prevents the final round from adding an extra minute when nothing new rots.
+    If the queue empties and fresh > 0, those remaining oranges are unreachable, so you return -1.
 
-Why BFS?
-BFS explores level-by-level—perfect for “minute-by-minute” problems where state spreads in waves.
-Every level corresponds to one minute, so you always get the minimal time.
-Time Complexity O(m × n):
-You visit every cell at most once. Each orange is processed once when it turns rotten.
-Space Complexity O(m × n):
-The queue in worst case will have all oranges. No big auxiliary structures; just counters.
+For example, in [2, 1, 1, 1, 2], the two ends rot the oranges next to them at minute 1.
+Those oranges then rot the middle one at minute 2. The middle orange is reached from both sides, but it is enqueued only once.
+
+Why this gives the minimum:
+BFS reaches each fresh orange in order of its shortest distance from any initially rotten orange.
+Each step takes one minute, so if all oranges are reachable, the last orange to rot determines the answer.
+Your code tracks time by queue layer, not by storing a timestamp with each orange.
+
+Time and space complexity
+Time: Θ(mn).
+- The initial scan inspects all mn cells.
+- During BFS, each orange is enqueued and dequeued at most once, and each dequeue checks four neighbors.
+- A cell can be checked multiple times by neighboring oranges; the key is that it is processed from the queue at most once.
+Auxiliary space: Θ(mn) worst case.
+- If the entire grid is already rotten, the initial scan puts all mn coordinates into the queue before BFS starts.
+- Marking the grid in place avoids a separate visited set, but it does mutate the input.
 """
 
 from collections import deque
-from typing import Deque, List
 
 
 class Solution:
-    def orangesRotting(self, grid: List[List[int]]) -> int:
-        rows, cols = len(grid), len(grid[0])
-        fresh, mins = 0, 0
-        directions = ((0, 1), (0, -1), (1, 0), (-1, 0))
-        q: Deque = deque()
-        # Initialize: count fresh oranges and enqueue all rotten oranges
-        for i in range(rows):
-            for j in range(cols):
-                if grid[i][j] == 2:
-                    q.append((i, j, mins))
-                    continue
+    def orangesRotting(self, grid: list[list[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+        fresh = 0
+        q = deque()
+        for i in range(m):
+            for j in range(n):
                 if grid[i][j] == 1:
                     fresh += 1
-        # BFS: Spread rot minute by minute
-        while len(q) != 0:
-            i, j, mins = q.popleft()
-            for di, dj in directions:
-                a, b = i + di, j + dj
-                if 0 <= a < rows and 0 <= b < cols and grid[a][b] == 1:
-                    q.append((a, b, mins + 1))
-                    grid[a][b] = 2
-                    fresh -= 1
-        if fresh != 0:
-            mins = -1
-        return mins  # minutes elapsed for the last dequeued rotting orange
+                    continue
+                if grid[i][j] == 2:
+                    q.append((i, j))
+        res = 0
+        while len(q) != 0 and fresh > 0:
+            sz = len(q)
+            spread = False
+            for _ in range(sz):
+                i, j = q.popleft()
+                for d in directions:
+                    a, b = i + d[0], j + d[1]
+                    if 0 <= a < m and 0 <= b < n and grid[a][b] == 1:
+                        fresh -= 1
+                        grid[a][b] = 2
+                        spread = True
+                        q.append((a, b))
+            if spread:
+                res += 1
+        if fresh > 0:
+            return -1
+        return res
