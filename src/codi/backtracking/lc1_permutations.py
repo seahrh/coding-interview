@@ -52,7 +52,7 @@ backtrack(0): [ | 1 2 3]
 
 The tree shows the calls going down.
 The backtracking happens coming up: every time a child returns, the parent reverses the swap it made before calling that child.
-That’s why the last root branch starts from [1, 2, 3] and swap(0, 2) produces [3, 2, 1].
+That's why the last root branch starts from [1, 2, 3] and swap(0, 2) produces [3, 2, 1].
 
 Time O(N * N!)
 Each permutation takes O(N) to build, and there are N! permutations
