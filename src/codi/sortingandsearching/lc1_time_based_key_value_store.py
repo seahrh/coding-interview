@@ -48,20 +48,16 @@ from collections import defaultdict
 
 class TimeMap:
     def __init__(self):
-        # Hash map from key → list of (timestamp, value) pairs
-        self.ht = defaultdict(list)
+        self.kt = defaultdict(list)
+        self.kv = defaultdict(list)
 
     def set(self, key: str, value: str, timestamp: int) -> None:
-        # Each key’s list is strictly sorted by timestamp (insertion order)
-        self.ht[key].append((timestamp, value))
+        self.kt[key].append(timestamp)
+        self.kv[key].append(value)
 
     def get(self, key: str, timestamp: int) -> str:
-        # chr(127) (the DEL ASCII character)
-        # ensures we treat all possible value strings as "smaller" in sorting order.
-        # This works because contraints allow up to z.
-        dummy = chr(127)
         # Find the rightmost timestamp <= target timestamp
-        i = bisect_right(self.ht[key], (timestamp, dummy)) - 1
+        i = bisect_right(self.kt[key], timestamp) - 1
         if i >= 0:
-            return self.ht[key][i][1]
+            return self.kv[key][i]
         return ""
