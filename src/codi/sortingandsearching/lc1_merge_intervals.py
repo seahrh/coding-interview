@@ -21,7 +21,7 @@ We are merging overlapping intervals — whenever two intervals overlap,
 we merge them into a single one that covers both ranges.
 If we sort by start time, any overlapping intervals must be adjacent.
 Time O(N lg N)
-Space O(1), if the result list is ignored.
+Auxiliary Space excluding output: O(1)
 """
 
 from typing import List
@@ -31,12 +31,13 @@ class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         # Step 1. Sort intervals by start time
         intervals.sort(key=lambda x: x[0])
-        res = [intervals[0]]
-        # Step 2. Compare each interval with the last merged one
-        for a, b in intervals[1:]:
-            c, d = res[-1][0], res[-1][1]  # noqa: F841
-            if a <= d:
-                res[-1][1] = max(b, d)
-            else:
-                res.append([a, b])
+        res = []
+        for interval in intervals:
+            if len(res) != 0:
+                a, b = res[-1], interval
+                if a[1] >= b[0]:
+                    a = [min(a[0], b[0]), max(a[1], b[1])]
+                    res[-1] = a
+                    continue
+            res.append(interval)
         return res
